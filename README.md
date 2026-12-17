@@ -64,6 +64,7 @@ To see **before and after**, give it two copies: `connection-string` (before) an
 | File checks, any repository | Free |
 | Row counts on public repositories | Free |
 | Row counts on private repositories | £29 per repository per month |
+| Row counts on every private repository in one organisation | £99 per month |
 
 **[Subscribe to the pilot](https://codingwithstephen.github.io/migration-proof/)** and your licence key is shown straight after payment. You add it once. Save it as a secret and add `licence-key: ${{ secrets.MIGRATION_PROOF_KEY }}`. Without a key, private repositories still get the file checks.
 
