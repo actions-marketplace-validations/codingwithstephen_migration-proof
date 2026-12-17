@@ -39,7 +39,7 @@ Linux (x64) runners only.
 | Row counts on public repositories | Free |
 | Row counts on private repositories | £29 per repository per month |
 
-After subscribing you get a licence key. Save it as a secret and add `licence-key: ${{ secrets.MIGRATION_PROOF_KEY }}`. Without a key, private repositories still get the file checks.
+**Subscriptions are not open yet.** When they are, you will get a licence key. Save it as a secret and add `licence-key: ${{ secrets.MIGRATION_PROOF_KEY }}`. Without a key, private repositories still get the file checks.
 
 ## Measure against your data
 
