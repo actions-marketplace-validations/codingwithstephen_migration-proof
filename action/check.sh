@@ -88,15 +88,23 @@ echo "$report" >>"${GITHUB_STEP_SUMMARY:-/dev/null}"
   fi
 } || echo "::warning::Could not comment on the pull request. The report is in the job summary."
 
-# A comment on each line, saying why and how to fix. Lines already commented are skipped on later pushes.
+# A comment on each line, saying why and how to fix. Later pushes update it rather than adding another.
 if [ -n "${MG_SHA:-}" ] && [ -s "$comments" ]; then
   posted=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$MG_PR/comments" \
-    --jq '.[] | select(.user.type == "Bot") | "\(.path):\(.line):\(.body | capture("^<!-- (?<r>MG[0-9]+) -->").r)"') || posted=""
+    --jq '.[] | select(.user.type == "Bot" and (.body | test("^<!-- MG[0-9]+ -->"))) |
+      {id, body, key: "\(.path):\(.line):\(.body | capture("^<!-- (?<r>MG[0-9]+) -->").r)"} | tojson') || posted=""
   # At most 30, to stay clear of GitHub's rate limits. The summary lists everything.
   while IFS= read -r comment; do
     key=$(jq -r '"\(.path):\(.line):\(.rule)"' <<<"$comment")
-    grep -qxF -- "$key" <<<"$posted" && continue
-    jq --arg sha "$MG_SHA" '{path, line, side: "RIGHT", commit_id: $sha, body: ("<!-- \(.rule) -->\n" + .body)}' <<<"$comment" |
+    text=$(jq -r '"<!-- \(.rule) -->\n" + .body' <<<"$comment")
+    existing=$(jq -c --arg key "$key" 'select(.key == $key)' <<<"$posted" | head -n 1)
+    if [ -n "$existing" ]; then
+      [ "$(jq -r .body <<<"$existing")" = "$text" ] ||
+        gh api --method PATCH "repos/$GITHUB_REPOSITORY/pulls/comments/$(jq -r .id <<<"$existing")" -f body="$text" >/dev/null 2>&1 ||
+        echo "::notice::Could not update the comment on $key."
+      continue
+    fi
+    jq --arg sha "$MG_SHA" --arg body "$text" '{path, line, side: "RIGHT", commit_id: $sha, body: $body}' <<<"$comment" |
       gh api --method POST "repos/$GITHUB_REPOSITORY/pulls/$MG_PR/comments" --input - >/dev/null 2>&1 ||
       echo "::notice::Could not comment on $key (the line may not be part of this change)."
   done < <(jq -c '.[:30][]' "$comments")
