@@ -11,6 +11,20 @@ On each pull request it reads the changed EF Core migrations and `.sql` files, c
 - **Measures** against PostgreSQL, SQL Server, MySQL, MariaDB, SQLite or Oracle
 - **Stays in your CI.** Your code and data are not sent anywhere except the comment on your own pull request
 
+## What you get
+
+A comment on the pull request. Part of a real report on a made-up demo database (5 of its 9 findings):
+
+**1 file checked: 6 dangerous, 3 warnings.**
+
+| Rule | Level | Affected | Finding |
+|---|---|---|---|
+| MG002 | Danger | 1,200 values | Drops column paymentmethods.CardNumber and its data. |
+| MG002 | Danger | 900 values | Drops column paymentmethods.CardHolderName and its data. |
+| MG052 | Danger | 1,200 rows | Raw SQL updates or deletes every row (no WHERE clause). |
+| MG001 | Danger | 3 rows | Drops table cardtypes and every row in it. |
+| MG060 | Warning | - | Possible race: data is copied, then the old copy is dropped. Rows the running app writes in between are lost. |
+
 ## Use it
 
 ```yaml
