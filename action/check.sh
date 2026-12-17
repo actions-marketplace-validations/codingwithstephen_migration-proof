@@ -93,7 +93,7 @@ if [ -n "${MG_SHA:-}" ] && [ -s "$comments" ]; then
   posted=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$MG_PR/comments" \
     --jq '.[] | select(.user.type == "Bot" and (.body | test("^<!-- MG[0-9]+ -->"))) |
       {id, body, key: "\(.path):\(.line):\(.body | capture("^<!-- (?<r>MG[0-9]+) -->").r)"} | tojson') || posted=""
-  # At most 30, to stay clear of GitHub's rate limits. The summary lists everything.
+  # At most 30, dangerous first, to stay clear of GitHub's rate limits. The summary lists everything.
   while IFS= read -r comment; do
     key=$(jq -r '"\(.path):\(.line):\(.rule)"' <<<"$comment")
     text=$(jq -r '"<!-- \(.rule) -->\n" + .body' <<<"$comment")
