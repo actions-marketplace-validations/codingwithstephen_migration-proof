@@ -9,7 +9,7 @@ On each pull request it reads the changed EF Core migrations and `.sql` files, c
 - **Finds** data loss, changes that fail on existing data, and possible race conditions
 - **Reads** EF Core migrations and plain SQL (Flyway, goose, dbmate, Prisma, Django via `sqlmigrate`)
 - **Measures** against PostgreSQL, SQL Server, MySQL, MariaDB, SQLite or Oracle
-- **Stays in your CI.** Your code and data are not sent anywhere except the comment on your own pull request
+- **Stays in your CI.** Your code and data are not sent anywhere except the comment on your own pull request. With a subscription key, only the key and repository name are sent to our licence server, to check your subscription
 
 ## What you get
 
@@ -55,7 +55,7 @@ Linux (x64) runners only.
 | Row counts on public repositories | Free |
 | Row counts on private repositories | £29 per repository per month |
 
-**[Subscribe to the pilot](https://codingwithstephen.github.io/migration-proof/)** and you will be emailed a licence key. Save it as a secret and add `licence-key: ${{ secrets.MIGRATION_PROOF_KEY }}`. Without a key, private repositories still get the file checks.
+**[Subscribe to the pilot](https://codingwithstephen.github.io/migration-proof/)** and your licence key is shown straight after payment. You add it once. Save it as a secret and add `licence-key: ${{ secrets.MIGRATION_PROOF_KEY }}`. Without a key, private repositories still get the file checks.
 
 ## Measure against your data
 
