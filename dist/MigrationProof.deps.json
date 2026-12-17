@@ -7,7 +7,7 @@
   "targets": {
     ".NETCoreApp,Version=v11.0": {},
     ".NETCoreApp,Version=v11.0/linux-x64": {
-      "MigrationProof/2.7.0": {
+      "MigrationProof/2.7.1": {
         "dependencies": {
           "Microsoft.Bcl.Cryptography": "11.0.1",
           "Microsoft.CodeAnalysis.CSharp": "5.13.0",
@@ -281,7 +281,7 @@
     }
   },
   "libraries": {
-    "MigrationProof/2.7.0": {
+    "MigrationProof/2.7.1": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

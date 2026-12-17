@@ -97,7 +97,7 @@ Anyone who can label pull requests can approve. Pull requests from forks get a r
 | Rule | Meaning |
 |---|---|
 | MG001, MG002 | Drops a table or column |
-| MG010, MG011, MG012 | Makes a column required, shortens it, or changes its type |
+| MG010, MG011, MG012 | Makes a column required, shortens it, or changes its type. Shortening is dangerous when the database copy has values that would be cut |
 | MG020 | Adds a required column with no default |
 | MG030 | Adds a unique index or key |
 | MG031 | Adds a foreign key; counts rows that point to a missing parent |
