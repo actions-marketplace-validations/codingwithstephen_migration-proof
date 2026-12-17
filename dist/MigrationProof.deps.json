@@ -1,0 +1,465 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v11.0/linux-x64",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v11.0": {},
+    ".NETCoreApp,Version=v11.0/linux-x64": {
+      "MigrationProof/2.0.0": {
+        "dependencies": {
+          "Microsoft.Bcl.Cryptography": "11.0.1",
+          "Microsoft.CodeAnalysis.CSharp": "5.13.0",
+          "Microsoft.Data.SqlClient": "8.0.0",
+          "Microsoft.Data.Sqlite": "11.0.1",
+          "MySqlConnector": "3.0.0",
+          "Npgsql": "11.0.0",
+          "Oracle.ManagedDataAccess.Core": "23.26.401"
+        },
+        "runtime": {
+          "MigrationProof.dll": {}
+        }
+      },
+      "Microsoft.Bcl.Cryptography/11.0.1": {
+        "runtime": {
+          "lib/net11.0/Microsoft.Bcl.Cryptography.dll": {
+            "assemblyVersion": "11.0.0.1",
+            "fileVersion": "11.0.126.57004",
+            "localPath": "Microsoft.Bcl.Cryptography.dll"
+          }
+        }
+      },
+      "Microsoft.CodeAnalysis.Common/5.13.0": {
+        "runtime": {
+          "lib/net10.0/Microsoft.CodeAnalysis.dll": {
+            "assemblyVersion": "5.13.0.0",
+            "fileVersion": "5.1300.26.58003",
+            "localPath": "Microsoft.CodeAnalysis.dll"
+          }
+        }
+      },
+      "Microsoft.CodeAnalysis.CSharp/5.13.0": {
+        "dependencies": {
+          "Microsoft.CodeAnalysis.Common": "5.13.0"
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.CodeAnalysis.CSharp.dll": {
+            "assemblyVersion": "5.13.0.0",
+            "fileVersion": "5.1300.26.58003",
+            "localPath": "Microsoft.CodeAnalysis.CSharp.dll"
+          }
+        }
+      },
+      "Microsoft.Data.SqlClient/8.0.0": {
+        "dependencies": {
+          "Microsoft.Bcl.Cryptography": "11.0.1",
+          "Microsoft.Data.SqlClient.Extensions.Abstractions": "8.0.0",
+          "Microsoft.Data.SqlClient.Internal.Logging": "8.0.0",
+          "Microsoft.Extensions.Caching.Memory": "10.0.15",
+          "Microsoft.SqlServer.Server": "1.0.0",
+          "System.Configuration.ConfigurationManager": "10.0.15",
+          "System.Security.Cryptography.Pkcs": "10.0.15",
+          "System.Threading.RateLimiting": "10.0.15"
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.Data.SqlClient.dll": {
+            "assemblyVersion": "8.0.0.0",
+            "fileVersion": "8.0.0.26330",
+            "localPath": "Microsoft.Data.SqlClient.dll"
+          }
+        }
+      },
+      "Microsoft.Data.SqlClient.Extensions.Abstractions/8.0.0": {
+        "dependencies": {
+          "Microsoft.Data.SqlClient.Internal.Logging": "8.0.0",
+          "System.Configuration.ConfigurationManager": "10.0.15"
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.Data.SqlClient.Extensions.Abstractions.dll": {
+            "assemblyVersion": "8.0.0.0",
+            "fileVersion": "8.0.0.26330",
+            "localPath": "Microsoft.Data.SqlClient.Extensions.Abstractions.dll"
+          }
+        }
+      },
+      "Microsoft.Data.SqlClient.Internal.Logging/8.0.0": {
+        "runtime": {
+          "lib/netstandard2.0/Microsoft.Data.SqlClient.Internal.Logging.dll": {
+            "assemblyVersion": "8.0.0.0",
+            "fileVersion": "8.0.0.26330",
+            "localPath": "Microsoft.Data.SqlClient.Internal.Logging.dll"
+          }
+        }
+      },
+      "Microsoft.Data.Sqlite/11.0.1": {
+        "dependencies": {
+          "Microsoft.Data.Sqlite.Core": "11.0.1",
+          "SQLitePCLRaw.bundle_e_sqlite3": "3.0.5",
+          "SQLitePCLRaw.core": "3.0.5"
+        }
+      },
+      "Microsoft.Data.Sqlite.Core/11.0.1": {
+        "dependencies": {
+          "SQLitePCLRaw.core": "3.0.5"
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.Data.Sqlite.dll": {
+            "assemblyVersion": "11.0.1.0",
+            "fileVersion": "11.0.126.57004",
+            "localPath": "Microsoft.Data.Sqlite.dll"
+          }
+        }
+      },
+      "Microsoft.Extensions.Caching.Memory/10.0.15": {
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.Caching.Memory.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1526.53008",
+            "localPath": "Microsoft.Extensions.Caching.Memory.dll"
+          }
+        }
+      },
+      "Microsoft.SqlServer.Server/1.0.0": {
+        "runtime": {
+          "lib/netstandard2.0/Microsoft.SqlServer.Server.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Microsoft.SqlServer.Server.dll"
+          }
+        }
+      },
+      "MySqlConnector/3.0.0": {
+        "runtime": {
+          "lib/net11.0/MySqlConnector.dll": {
+            "assemblyVersion": "3.0.0.0",
+            "fileVersion": "3.0.0.0",
+            "localPath": "MySqlConnector.dll"
+          }
+        }
+      },
+      "Npgsql/11.0.0": {
+        "runtime": {
+          "lib/net10.0/Npgsql.dll": {
+            "assemblyVersion": "11.0.0.0",
+            "fileVersion": "11.0.0.0",
+            "localPath": "Npgsql.dll"
+          }
+        }
+      },
+      "Oracle.ManagedDataAccess.Core/23.26.401": {
+        "dependencies": {
+          "System.Diagnostics.PerformanceCounter": "8.0.0",
+          "System.DirectoryServices.Protocols": "8.0.2",
+          "System.Security.Cryptography.Pkcs": "10.0.15"
+        },
+        "runtime": {
+          "lib/net8.0/Oracle.ManagedDataAccess.dll": {
+            "assemblyVersion": "23.1.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Oracle.ManagedDataAccess.dll"
+          }
+        }
+      },
+      "SQLite/3.53.4": {
+        "native": {
+          "runtimes/linux-x64/native/libe_sqlite3.so": {
+            "fileVersion": "0.0.0.0",
+            "localPath": "libe_sqlite3.so"
+          }
+        }
+      },
+      "SQLitePCLRaw.bundle_e_sqlite3/3.0.5": {
+        "dependencies": {
+          "SQLite": "3.53.4",
+          "SQLitePCLRaw.config.e_sqlite3": "3.0.5"
+        }
+      },
+      "SQLitePCLRaw.config.e_sqlite3/3.0.5": {
+        "dependencies": {
+          "SQLitePCLRaw.provider.e_sqlite3": "3.0.5"
+        },
+        "runtime": {
+          "lib/net8.0/SQLitePCLRaw.batteries_v2.dll": {
+            "assemblyVersion": "3.0.5.3129",
+            "fileVersion": "3.0.5.3129",
+            "localPath": "SQLitePCLRaw.batteries_v2.dll"
+          }
+        }
+      },
+      "SQLitePCLRaw.core/3.0.5": {
+        "runtime": {
+          "lib/net8.0/SQLitePCLRaw.core.dll": {
+            "assemblyVersion": "3.0.5.3129",
+            "fileVersion": "3.0.5.3129",
+            "localPath": "SQLitePCLRaw.core.dll"
+          }
+        }
+      },
+      "SQLitePCLRaw.provider.e_sqlite3/3.0.5": {
+        "dependencies": {
+          "SQLitePCLRaw.core": "3.0.5"
+        },
+        "runtime": {
+          "lib/net8.0/SQLitePCLRaw.provider.e_sqlite3.dll": {
+            "assemblyVersion": "3.0.5.3129",
+            "fileVersion": "3.0.5.3129",
+            "localPath": "SQLitePCLRaw.provider.e_sqlite3.dll"
+          }
+        }
+      },
+      "System.Configuration.ConfigurationManager/10.0.15": {
+        "dependencies": {
+          "System.Diagnostics.EventLog": "10.0.15",
+          "System.Security.Cryptography.ProtectedData": "10.0.15"
+        },
+        "runtime": {
+          "lib/net10.0/System.Configuration.ConfigurationManager.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1526.53008",
+            "localPath": "System.Configuration.ConfigurationManager.dll"
+          }
+        }
+      },
+      "System.Diagnostics.EventLog/10.0.15": {
+        "runtime": {
+          "lib/net10.0/System.Diagnostics.EventLog.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1526.53008",
+            "localPath": "System.Diagnostics.EventLog.dll"
+          }
+        }
+      },
+      "System.Diagnostics.PerformanceCounter/8.0.0": {
+        "dependencies": {
+          "System.Configuration.ConfigurationManager": "10.0.15"
+        },
+        "runtime": {
+          "lib/net8.0/System.Diagnostics.PerformanceCounter.dll": {
+            "assemblyVersion": "8.0.0.0",
+            "fileVersion": "8.0.23.53103",
+            "localPath": "System.Diagnostics.PerformanceCounter.dll"
+          }
+        }
+      },
+      "System.DirectoryServices.Protocols/8.0.2": {
+        "runtime": {
+          "runtimes/linux/lib/net8.0/System.DirectoryServices.Protocols.dll": {
+            "assemblyVersion": "8.0.0.2",
+            "fileVersion": "8.0.1725.26602",
+            "localPath": "System.DirectoryServices.Protocols.dll"
+          }
+        }
+      },
+      "System.Security.Cryptography.Pkcs/10.0.15": {
+        "runtime": {
+          "lib/net10.0/System.Security.Cryptography.Pkcs.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1526.53008",
+            "localPath": "System.Security.Cryptography.Pkcs.dll"
+          }
+        }
+      },
+      "System.Security.Cryptography.ProtectedData/10.0.15": {
+        "runtime": {
+          "lib/net10.0/System.Security.Cryptography.ProtectedData.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1526.53008",
+            "localPath": "System.Security.Cryptography.ProtectedData.dll"
+          }
+        }
+      },
+      "System.Threading.RateLimiting/10.0.15": {
+        "runtime": {
+          "lib/net10.0/System.Threading.RateLimiting.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1526.53008",
+            "localPath": "System.Threading.RateLimiting.dll"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "MigrationProof/2.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Microsoft.Bcl.Cryptography/11.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-FC0dFwWQH1P+oaCaHLT0pBYqzkHxEK0O7Ad1faVKx480/BFVw1t3a7q5pmWPVH/DqOsV8F+G+/BViy4oisbTAg==",
+      "path": "microsoft.bcl.cryptography/11.0.1",
+      "hashPath": "microsoft.bcl.cryptography.11.0.1.nupkg.sha512"
+    },
+    "Microsoft.CodeAnalysis.Common/5.13.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-3Yh1eSLhMvki0prAEsJPJpp4dl+k3XrGpWwF9mc5aZXJmoHgnM72WoW8rRr+GpYe+L7+tw6mnI36PCR8Q8Fj+w==",
+      "path": "microsoft.codeanalysis.common/5.13.0",
+      "hashPath": "microsoft.codeanalysis.common.5.13.0.nupkg.sha512"
+    },
+    "Microsoft.CodeAnalysis.CSharp/5.13.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-vMvpCybWy/IpjAwV9ADLBalQ/QWxwNlqCodFgqAqChdIqj/J17Nfr4upaQgmWrKZf5MsBc+RwWw7WPG9/T3EyQ==",
+      "path": "microsoft.codeanalysis.csharp/5.13.0",
+      "hashPath": "microsoft.codeanalysis.csharp.5.13.0.nupkg.sha512"
+    },
+    "Microsoft.Data.SqlClient/8.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-vsUutdiXip2B7d5f6x+WeqNYjMqxDO8nLoJPMAwH8Wr1Yxqi84EtuM+zQP54Lj7ohqk2TKbKmHMjZ1zk9OPmPg==",
+      "path": "microsoft.data.sqlclient/8.0.0",
+      "hashPath": "microsoft.data.sqlclient.8.0.0.nupkg.sha512"
+    },
+    "Microsoft.Data.SqlClient.Extensions.Abstractions/8.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-c6E9UrGlGM//yaKIGxAozf+5vSvSCttxLKFk5ZagkAF0UyJTyInyBUwCpEgz4e2VGGLzsOBDY4bCUuHrVyUMoQ==",
+      "path": "microsoft.data.sqlclient.extensions.abstractions/8.0.0",
+      "hashPath": "microsoft.data.sqlclient.extensions.abstractions.8.0.0.nupkg.sha512"
+    },
+    "Microsoft.Data.SqlClient.Internal.Logging/8.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-zaInxU/AozYWza/uw9aIlWyCug38eqFIjA5nvSuYKgyslFFoqSmM1YbJ898YMypa8pWioPyr559LVuwYBIqLPg==",
+      "path": "microsoft.data.sqlclient.internal.logging/8.0.0",
+      "hashPath": "microsoft.data.sqlclient.internal.logging.8.0.0.nupkg.sha512"
+    },
+    "Microsoft.Data.Sqlite/11.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-c5wvzCbCL/1rG0CwWsRxiEyNbOvhWo6SuYbnvXvmjqctxzfQdVeXHhG9Oy0w7Fj2pqZ5nq8qmb/EONffm4lBRg==",
+      "path": "microsoft.data.sqlite/11.0.1",
+      "hashPath": "microsoft.data.sqlite.11.0.1.nupkg.sha512"
+    },
+    "Microsoft.Data.Sqlite.Core/11.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-TqjPTtEYDg8y1MtKDZvCaKQCG5cj1t8QwHNPPqNxyQw/tS6waHPZ+an3nGAauQyMEWSmrn99+Q5ueUdVTKorwQ==",
+      "path": "microsoft.data.sqlite.core/11.0.1",
+      "hashPath": "microsoft.data.sqlite.core.11.0.1.nupkg.sha512"
+    },
+    "Microsoft.Extensions.Caching.Memory/10.0.15": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-uTfEHyTAxSqly3dCfqG5jVh5LZBU3pdipc5I1XLjPB7tjPV6ZejQjdiARt40X6B2yvf/4/v7hNT5D/veuf6zRA==",
+      "path": "microsoft.extensions.caching.memory/10.0.15",
+      "hashPath": "microsoft.extensions.caching.memory.10.0.15.nupkg.sha512"
+    },
+    "Microsoft.SqlServer.Server/1.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-N4KeF3cpcm1PUHym1RmakkzfkEv3GRMyofVv40uXsQhCQeglr2OHNcUk2WOG51AKpGO8ynGpo9M/kFXSzghwug==",
+      "path": "microsoft.sqlserver.server/1.0.0",
+      "hashPath": "microsoft.sqlserver.server.1.0.0.nupkg.sha512"
+    },
+    "MySqlConnector/3.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-ioYpdWl4xa9iVNsnWzIsYUuSr5MJ3KRZJ69QvzQdfDd1ax6s6GDXs65gCTt/eY/fzG4IiYxCgiu5urWUfk3AwQ==",
+      "path": "mysqlconnector/3.0.0",
+      "hashPath": "mysqlconnector.3.0.0.nupkg.sha512"
+    },
+    "Npgsql/11.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-ozQ8GJcEAiW6XSKz2RUpdJDvM4l380BdHx/MRB7QJHL2cTH/0js7f/cisCaYMrZvVUj4/HIW80UjXxI+ikQQzQ==",
+      "path": "npgsql/11.0.0",
+      "hashPath": "npgsql.11.0.0.nupkg.sha512"
+    },
+    "Oracle.ManagedDataAccess.Core/23.26.401": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-Cdl0yviHUbmDyHvKHft8r6z44Xm6pY6esHnNXRXXBqImDanuMzapXWxRZu68pNw59X8v/qso+r9wYBibBe/VXw==",
+      "path": "oracle.manageddataaccess.core/23.26.401",
+      "hashPath": "oracle.manageddataaccess.core.23.26.401.nupkg.sha512"
+    },
+    "SQLite/3.53.4": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-KN7jeWqgUPeBRe1FlcpZURzxomuKKEKHmBBQfg+Nx7NkY1LjKhzHvH+3ASkNvhayESE34nMBinL9CV21JfPRJw==",
+      "path": "sqlite/3.53.4",
+      "hashPath": "sqlite.3.53.4.nupkg.sha512"
+    },
+    "SQLitePCLRaw.bundle_e_sqlite3/3.0.5": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-SW8iASIyWMrLzqabUHYQRvALhvD4ylSBsj4PgEVGwc36kQjc9xT5kSV/XQ9rU7nIpBWD+LPyX3Hlw5FzyUzGeQ==",
+      "path": "sqlitepclraw.bundle_e_sqlite3/3.0.5",
+      "hashPath": "sqlitepclraw.bundle_e_sqlite3.3.0.5.nupkg.sha512"
+    },
+    "SQLitePCLRaw.config.e_sqlite3/3.0.5": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-aSk8WE5tF2MybESMgtZAEyMVCAWA0nBqOMc48HFoa9UoSdtm3goDXVzNRnefeKIwE6bV9NaNXptn1F9ReMQI0Q==",
+      "path": "sqlitepclraw.config.e_sqlite3/3.0.5",
+      "hashPath": "sqlitepclraw.config.e_sqlite3.3.0.5.nupkg.sha512"
+    },
+    "SQLitePCLRaw.core/3.0.5": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-k81AYXXRCw3Zj8rOhyBoCsx/U97KYDFI2CSKr/ijl5BwpsW/hX/4kBiDmerFaoust8nxBwa0IHQFw8MmSHRtnQ==",
+      "path": "sqlitepclraw.core/3.0.5",
+      "hashPath": "sqlitepclraw.core.3.0.5.nupkg.sha512"
+    },
+    "SQLitePCLRaw.provider.e_sqlite3/3.0.5": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-um8YSWduhhuskTG2bHfZrBqMNQOydfU8pcseT+cu5RivOGyoUbCrGXxgoRNTmRYw2VbMWnEZVVFcneZT/5dsBg==",
+      "path": "sqlitepclraw.provider.e_sqlite3/3.0.5",
+      "hashPath": "sqlitepclraw.provider.e_sqlite3.3.0.5.nupkg.sha512"
+    },
+    "System.Configuration.ConfigurationManager/10.0.15": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-AIJMj3a6xpgisz8lkBetOJB0gwVcX5EbKi282IkBnDISubkPnY3BIUxztARim3+mwTMF84+/z81cBAvXdy1l6A==",
+      "path": "system.configuration.configurationmanager/10.0.15",
+      "hashPath": "system.configuration.configurationmanager.10.0.15.nupkg.sha512"
+    },
+    "System.Diagnostics.EventLog/10.0.15": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-d1ynyO/BvCyi8SI1m6/xASazxrZm20V/mTDJay4qmL947RsA5MEiMk1JWvafw6JX005VVBAHvjWQP1dRRBvYKw==",
+      "path": "system.diagnostics.eventlog/10.0.15",
+      "hashPath": "system.diagnostics.eventlog.10.0.15.nupkg.sha512"
+    },
+    "System.Diagnostics.PerformanceCounter/8.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-lX6DXxtJqVGWw7N/QmVoiCyVQ+Q/Xp+jVXPr3gLK1jJExSn1qmAjJQeb8gnOYeeBTG3E3PmG1nu92eYj/TEjpg==",
+      "path": "system.diagnostics.performancecounter/8.0.0",
+      "hashPath": "system.diagnostics.performancecounter.8.0.0.nupkg.sha512"
+    },
+    "System.DirectoryServices.Protocols/8.0.2": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-7pSU+qkmdkwbikAvn4kpvClfyffaR7dYJw7ucBtO5d6m/7wgKZIULOZAGFLMIMOFFmg7xC67TYKptHxcbqQm+Q==",
+      "path": "system.directoryservices.protocols/8.0.2",
+      "hashPath": "system.directoryservices.protocols.8.0.2.nupkg.sha512"
+    },
+    "System.Security.Cryptography.Pkcs/10.0.15": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-4jEv/lXDuQkh60lPU3hlwASErXdv1ZMKmsxVuBfZWiVKT5Q2QGo58kTa6rN519+PU+m4Hsj1m3yT8fN+Xw0XZw==",
+      "path": "system.security.cryptography.pkcs/10.0.15",
+      "hashPath": "system.security.cryptography.pkcs.10.0.15.nupkg.sha512"
+    },
+    "System.Security.Cryptography.ProtectedData/10.0.15": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-AG49oTxB0R4YQJzeIIHRgqyaI3SOT8Q8vEfGUcju2WxOvsBkDJU4FKTQ8gYQAYCxmHOHqyJL0UDGcCf8nzRoiw==",
+      "path": "system.security.cryptography.protecteddata/10.0.15",
+      "hashPath": "system.security.cryptography.protecteddata.10.0.15.nupkg.sha512"
+    },
+    "System.Threading.RateLimiting/10.0.15": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-3hkp+OP+GMUhMx77aPz1t40ClF3Prmh/NklskUy1KkZHfqriOdXBFRu8j9mDhp42GhB3yKnSfXaYunoUy/kADw==",
+      "path": "system.threading.ratelimiting/10.0.15",
+      "hashPath": "system.threading.ratelimiting.10.0.15.nupkg.sha512"
+    }
+  }
+}

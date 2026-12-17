@@ -1,0 +1,20 @@
+# Copy to .github/workflows/ and set `path` to your migrations folder.
+name: Migration Proof
+on:
+  pull_request:
+    # "labeled" and "unlabeled" re-run the check when someone approves.
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: codingwithstephen/migration-proof@v2
+        with:
+          path: src/Data/Migrations
+          # To measure against data, restore a copy first, then:
+          # provider: postgres
+          # connection-string: ${{ secrets.MIGRATION_DB_COPY }}

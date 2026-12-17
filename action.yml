@@ -1,0 +1,43 @@
+name: 'Migration Proof'
+author: 'codingwithstephen'
+description: 'Flags data loss, failing changes and race conditions in database migrations on pull requests.'
+branding:
+  icon: 'shield'
+  color: 'red'
+inputs:
+  path:
+    description: 'Folder holding your migrations.'
+    default: '.'
+  provider:
+    description: 'postgres, sqlserver, mysql, sqlite or oracle. Needed with connection-string.'
+    default: ''
+  connection-string:
+    description: 'A COPY of your database, read-only user. Pass it from a secret. Leave empty for file checks only.'
+    default: ''
+  licence-key:
+    description: 'Needed to measure against data on private repositories. Pass it from a secret.'
+    default: ''
+  sign-off-label:
+    description: 'A pull request with this label passes even with dangerous findings.'
+    default: 'migration-approved'
+  github-token:
+    description: 'Used to list changed files and comment on the pull request.'
+    default: ${{ github.token }}
+runs:
+  using: 'composite'
+  steps:
+    - uses: actions/setup-dotnet@v6
+      with:
+        dotnet-version: '11.0.x'
+    - name: Check migrations
+      shell: bash
+      run: bash "$GITHUB_ACTION_PATH/action/check.sh"
+      env:
+        GH_TOKEN: ${{ inputs.github-token }}
+        MG_PATH: ${{ inputs.path }}
+        MG_PROVIDER: ${{ inputs.provider }}
+        MG_DB: ${{ inputs.connection-string }}
+        MIGRATION_PROOF_KEY: ${{ inputs.licence-key }}
+        MG_LABEL: ${{ inputs.sign-off-label }}
+        MG_PR: ${{ github.event.pull_request.number }}
+        MG_DLL: ${{ github.action_path }}/dist/MigrationProof.dll

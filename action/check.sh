@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+# Checks the migrations a pull request adds or changes, comments, and fails on unapproved dangers.
+# File names come from the pull request, so they are only ever passed as quoted arguments.
+set -euo pipefail
+marker='<!-- migration-proof -->'
+
+if [ -z "${MG_PR:-}" ]; then
+  echo "::error::Run Migration Proof on pull_request events."
+  exit 1
+fi
+
+prefix=${MG_PATH#./}
+prefix=${prefix%/}
+[ "$prefix" = "." ] && prefix=""
+
+changed=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$MG_PR/files" \
+  --jq '.[] | select(.status != "removed") | .filename')
+
+files=()
+while IFS= read -r file; do
+  [ -n "$file" ] && [ -f "$file" ] || continue
+  [ -z "$prefix" ] || [[ $file == "$prefix"/* ]] || continue
+  name=${file##*/}
+  case ${name,,} in
+    *.down.sql) continue ;;
+    *.sql) [[ $name =~ ^U[0-9._]+__ ]] && continue ;;
+    *.designer.cs | *modelsnapshot.cs) continue ;;
+    *.cs) grep -q 'MigrationBuilder' -- "$file" || continue ;;
+    *) continue ;;
+  esac
+  # "./" stops a name that starts with "-" being read as an option.
+  files+=("./$file")
+done <<<"$changed"
+
+if [ ${#files[@]} -eq 0 ]; then
+  echo "No migrations changed."
+  exit 0
+fi
+
+options=(--markdown)
+[ -n "${MG_DB:-}" ] && options+=(--provider "$MG_PROVIDER" --db "$MG_DB")
+
+code=0
+report=$(dotnet "$MG_DLL" "${files[@]}" "${options[@]}") || code=$?
+# 2 means the check itself could not run.
+[ "$code" -le 1 ] || exit "$code"
+# A tool that failed to start also exits 1. Never treat that as findings someone can approve.
+if [[ $report != "### Migration Proof"* ]]; then
+  echo "::error::Migration Proof did not run."
+  echo "$report"
+  exit 2
+fi
+
+if [ "$code" -eq 1 ]; then
+  labels=$(gh api "repos/$GITHUB_REPOSITORY/issues/$MG_PR/labels" --jq '.[].name')
+  if grep -qxF -- "$MG_LABEL" <<<"$labels"; then
+    report+=$'\n\n'"✅ Approved with the \`$MG_LABEL\` label."
+    code=0
+  else
+    report+=$'\n\n'"Add the \`$MG_LABEL\` label to approve these changes."
+  fi
+fi
+
+body="$marker"$'\n'"${report:0:60000}"
+echo "$report" >>"${GITHUB_STEP_SUMMARY:-/dev/null}"
+
+# Update our earlier comment rather than adding one per push. Forks get a read-only token.
+{
+  id=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$MG_PR/comments" \
+    --jq ".[] | select(.user.type == \"Bot\" and (.body | startswith(\"$marker\"))) | .id" | head -n 1)
+  if [ -n "$id" ]; then
+    gh api --method PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -f body="$body" >/dev/null
+  else
+    gh api --method POST "repos/$GITHUB_REPOSITORY/issues/$MG_PR/comments" -f body="$body" >/dev/null
+  fi
+} || echo "::warning::Could not comment on the pull request. The report is in the job summary."
+
+exit "$code"
