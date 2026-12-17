@@ -2,6 +2,8 @@
 
 Shows what a database migration will really do **before you merge it**: "this deletes 1,200 values", not just "this drops a column".
 
+**Works with EF Core migrations and `.sql` files** (Flyway, goose, dbmate, Prisma, or Django via `sqlmigrate`). It does not read Hibernate mappings, Liquibase XML or Rails migrations.
+
 > **Pilot.** For use in development only, on pull requests. Do not point it at a production database.
 
 On each pull request it reads the changed EF Core migrations and `.sql` files, comments with what it found, and fails the check on dangerous changes until someone adds the `migration-approved` label.
@@ -105,6 +107,7 @@ Anyone who can label pull requests can approve. Pull requests from forks get a r
 | MG073 | `CONCURRENTLY` inside EF's transaction, which fails on deploy |
 | MG013 | Narrows a type (long to int, less precision) |
 | MG032 | Adds a check constraint that existing rows may break |
+| MG053 | Passes the builder to a helper it can't follow (one in another file) |
 | MG054 to MG057 | Seed data overwrites, `CASCADE`, permission changes, checks switched off |
 | MG076, MG077, MG078 | PostgreSQL: table rewrite, `SET NOT NULL` scan, blocking index drop |
 | MG080 to MG085 | Drops a view, routine, sequence, index, constraint or default; allows NULL |

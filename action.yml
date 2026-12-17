@@ -1,6 +1,6 @@
 name: 'Migration Proof'
 author: 'codingwithstephen'
-description: 'Flags data loss, failing changes and race conditions in database migrations on pull requests.'
+description: 'Flags data loss, failing changes and race conditions in EF Core and .sql database migrations on pull requests.'
 branding:
   icon: 'shield'
   color: 'red'

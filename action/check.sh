@@ -33,7 +33,7 @@ while IFS= read -r file; do
 done <<<"$changed"
 
 if [ ${#files[@]} -eq 0 ]; then
-  echo "No migrations changed."
+  echo "No EF Core or .sql migrations changed, so nothing was checked."
   exit 0
 fi
 
