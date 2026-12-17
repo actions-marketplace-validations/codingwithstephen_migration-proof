@@ -2,6 +2,8 @@
 
 Shows what a database migration will really do **before you merge it**: "this deletes 1,200 values", not just "this drops a column".
 
+> **Pilot.** For use in development only, on pull requests. Do not point it at a production database.
+
 On each pull request it reads the changed EF Core migrations and `.sql` files, comments with what it found, and fails the check on dangerous changes until someone adds the `migration-approved` label.
 
 - **Finds** data loss, changes that fail on existing data, and possible race conditions
@@ -39,11 +41,11 @@ Linux (x64) runners only.
 | Row counts on public repositories | Free |
 | Row counts on private repositories | £29 per repository per month |
 
-**Subscriptions are not open yet.** When they are, you will get a licence key. Save it as a secret and add `licence-key: ${{ secrets.MIGRATION_PROOF_KEY }}`. Without a key, private repositories still get the file checks.
+**[Subscribe to the pilot](https://codingwithstephen.github.io/migration-proof/)** and you will be emailed a licence key. Save it as a secret and add `licence-key: ${{ secrets.MIGRATION_PROOF_KEY }}`. Without a key, private repositories still get the file checks.
 
 ## Measure against your data
 
-Restore a **copy** of your database, as it is before the migration, in an earlier step. Then add:
+Restore a **development copy** of your database, as it is before the migration, never the production database itself, in an earlier step. Then add:
 
 ```yaml
           provider: postgres   # sqlserver, mysql (also MariaDB), sqlite, oracle
