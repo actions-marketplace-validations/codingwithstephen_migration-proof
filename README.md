@@ -2,7 +2,7 @@
 
 Shows what a database migration will really do **before you merge it**: "this deletes 1,200 values", not just "this drops a column".
 
-**Works with EF Core migrations and `.sql` files** (Flyway, goose, dbmate, Prisma, or Django via `sqlmigrate`). It does not read Hibernate mappings, Liquibase XML or Rails migrations.
+**Works with EF Core migrations and `.sql` files** — it works out from the SQL whether a file is for PostgreSQL, SQL Server, MySQL, SQLite or Oracle, or you can set `provider` (Flyway, goose, dbmate, Prisma, or Django via `sqlmigrate`). It does not read Hibernate mappings, Liquibase XML or Rails migrations.
 
 > **Pilot.** For use in development only, on pull requests. Do not point it at a production database.
 
@@ -84,7 +84,7 @@ Use a read-only user. It only runs counts and never executes the migration. Row 
 | Input | Default | Meaning |
 |---|---|---|
 | `path` | `.` | Folder holding your migrations |
-| `provider` | | Database type, with `connection-string` |
+| `provider` | worked out from `.sql` files | Database type. Required with `connection-string` |
 | `connection-string` | | A read-only copy of your database |
 | `licence-key` | | Needed for row counts on private repositories |
 | `sign-off-label` | `migration-approved` | Label that approves dangerous findings |
