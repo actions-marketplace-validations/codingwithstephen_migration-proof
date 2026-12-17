@@ -103,6 +103,14 @@ Anyone who can label pull requests can approve. Pull requests from forks get a r
 | MG060 to MG063 | Possible race: copy then drop, clean up then constrain, check then insert, MAX() + 1 |
 | MG070, MG071, MG072 | PostgreSQL: index, foreign key or check constraint that blocks writes while it runs |
 | MG073 | `CONCURRENTLY` inside EF's transaction, which fails on deploy |
+| MG013 | Narrows a type (long to int, less precision) |
+| MG032 | Adds a check constraint that existing rows may break |
+| MG054 to MG057 | Seed data overwrites, `CASCADE`, permission changes, checks switched off |
+| MG076, MG077, MG078 | PostgreSQL: table rewrite, `SET NOT NULL` scan, blocking index drop |
+| MG080 to MG085 | Drops a view, routine, sequence, index, constraint or default; allows NULL |
+| MG090, MG091 | New table with no primary key; money as floating point |
+| MG100, MG101 | `COMMIT` inside EF's transaction; password in a migration |
+| MG140 | SQL Server: offline index build |
 
 To silence a warning, put `-- migration-proof:ignore MG070 reason` (`//` in C#) on that line or the line above. It stays listed in the report. Dangers still need the label.
 
