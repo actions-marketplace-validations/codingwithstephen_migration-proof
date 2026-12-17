@@ -47,6 +47,14 @@ jobs:
 
 Linux (x64) runners only.
 
+## On the pull request
+
+- A comment on each risky line: why it matters and how to fix it
+- A summary with the same advice and a review checklist (ticks survive new pushes)
+- With a database: the views that read a table you drop, rename or retype
+
+To see **before and after**, give it two copies: `connection-string` (before) and `after-connection-string` (your workflow applies the migration to this one first, for example with `dotnet ef database update`). It reports tables and columns added or removed, type changes, row counts and non-empty value counts. It counts every column, so use small copies.
+
 ## Price
 
 | | Price |
@@ -89,9 +97,14 @@ Anyone who can label pull requests can approve. Pull requests from forks get a r
 | MG010, MG011, MG012 | Makes a column required, shortens it, or changes its type |
 | MG020 | Adds a required column with no default |
 | MG030 | Adds a unique index or key |
+| MG031 | Adds a foreign key; counts rows that point to a missing parent |
 | MG040 | Renames a table or column |
 | MG050, MG051, MG052 | SQL it cannot read, TRUNCATE or DROP DATABASE/SCHEMA, update/delete with no WHERE |
 | MG060 to MG063 | Possible race: copy then drop, clean up then constrain, check then insert, MAX() + 1 |
+| MG070, MG071, MG072 | PostgreSQL: index, foreign key or check constraint that blocks writes while it runs |
+| MG073 | `CONCURRENTLY` inside EF's transaction, which fails on deploy |
+
+To silence a warning, put `-- migration-proof:ignore MG070 reason` (`//` in C#) on that line or the line above. It stays listed in the report. Dangers still need the label.
 
 ## Limits
 

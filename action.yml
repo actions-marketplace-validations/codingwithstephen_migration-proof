@@ -9,10 +9,13 @@ inputs:
     description: 'Folder holding your migrations.'
     default: '.'
   provider:
-    description: 'postgres, sqlserver, mysql, sqlite or oracle. Needed with connection-string.'
+    description: 'postgres, sqlserver, mysql, sqlite or oracle. Needed with connection-string. postgres also turns on lock warnings.'
     default: ''
   connection-string:
     description: 'A COPY of your database, read-only user. Pass it from a secret. Leave empty for file checks only.'
+    default: ''
+  after-connection-string:
+    description: 'A second copy with the migration applied, to compare with connection-string.'
     default: ''
   licence-key:
     description: 'Needed to measure against data on private repositories. Pass it from a secret.'
@@ -37,7 +40,9 @@ runs:
         MG_PATH: ${{ inputs.path }}
         MG_PROVIDER: ${{ inputs.provider }}
         MG_DB: ${{ inputs.connection-string }}
+        MG_DB_AFTER: ${{ inputs.after-connection-string }}
         MIGRATION_PROOF_KEY: ${{ inputs.licence-key }}
         MG_LABEL: ${{ inputs.sign-off-label }}
         MG_PR: ${{ github.event.pull_request.number }}
+        MG_SHA: ${{ github.event.pull_request.head.sha }}
         MG_DLL: ${{ github.action_path }}/dist/MigrationProof.dll

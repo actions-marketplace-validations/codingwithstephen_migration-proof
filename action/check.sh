@@ -38,7 +38,12 @@ if [ ${#files[@]} -eq 0 ]; then
 fi
 
 options=(--markdown)
-[ -n "${MG_DB:-}" ] && options+=(--provider "$MG_PROVIDER" --db "$MG_DB")
+[ -n "${MG_PROVIDER:-}" ] && options+=(--provider "$MG_PROVIDER")
+[ -n "${MG_DB:-}" ] && options+=(--db "$MG_DB")
+
+[ -n "${MG_DB_AFTER:-}" ] && options+=(--after "$MG_DB_AFTER")
+comments=$(mktemp)
+options+=(--comments "$comments")
 
 code=0
 report=$(dotnet "$MG_DLL" "${files[@]}" "${options[@]}") || code=$?
@@ -69,10 +74,32 @@ echo "$report" >>"${GITHUB_STEP_SUMMARY:-/dev/null}"
   id=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$MG_PR/comments" \
     --jq ".[] | select(.user.type == \"Bot\" and (.body | startswith(\"$marker\"))) | .id" | head -n 1)
   if [ -n "$id" ]; then
+    # Keep the boxes a reviewer has already ticked.
+    old=$(gh api "repos/$GITHUB_REPOSITORY/issues/comments/$id" --jq .body)
+    while IFS= read -r line; do
+      line=${line%$'\r'}
+      [[ $line == "- [x] "* ]] || continue
+      item=${line#"- [x] "}
+      body=${body//"- [ ] $item"/"- [x] $item"}
+    done <<<"$old"
     gh api --method PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -f body="$body" >/dev/null
   else
     gh api --method POST "repos/$GITHUB_REPOSITORY/issues/$MG_PR/comments" -f body="$body" >/dev/null
   fi
 } || echo "::warning::Could not comment on the pull request. The report is in the job summary."
+
+# A comment on each line, saying why and how to fix. Lines already commented are skipped on later pushes.
+if [ -n "${MG_SHA:-}" ] && [ -s "$comments" ]; then
+  posted=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$MG_PR/comments" \
+    --jq '.[] | select(.user.type == "Bot") | "\(.path):\(.line):\(.body | capture("^<!-- (?<r>MG[0-9]+) -->").r)"') || posted=""
+  # At most 30, to stay clear of GitHub's rate limits. The summary lists everything.
+  while IFS= read -r comment; do
+    key=$(jq -r '"\(.path):\(.line):\(.rule)"' <<<"$comment")
+    grep -qxF -- "$key" <<<"$posted" && continue
+    jq --arg sha "$MG_SHA" '{path, line, side: "RIGHT", commit_id: $sha, body: ("<!-- \(.rule) -->\n" + .body)}' <<<"$comment" |
+      gh api --method POST "repos/$GITHUB_REPOSITORY/pulls/$MG_PR/comments" --input - >/dev/null 2>&1 ||
+      echo "::notice::Could not comment on $key (the line may not be part of this change)."
+  done < <(jq -c '.[:30][]' "$comments")
+fi
 
 exit "$code"
